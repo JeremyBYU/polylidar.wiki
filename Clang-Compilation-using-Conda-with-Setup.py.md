@@ -5,6 +5,7 @@ clang++ -pthread -shared -B /home/jeremy/miniconda3/envs/polylidar/compiler_comp
 ```
 
 Also:
+
 ```
 (polylidar) ➜  polylidarv2 git:(cpp-debug) ✗ ldd polylidar.cpython-36m-x86_64-linux-gnu.so              
 	linux-vdso.so.1 (0x00007fff13b53000)
@@ -14,16 +15,13 @@ Also:
 	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f64139da000)
 	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f64135e9000)
 	/lib64/ld-linux-x86-64.so.2 (0x00007f6414377000)
-
 ```
 
-I noticed the rpath and the -L pointing to the conda environment as well as the linking. When investigating symbols I see:
+I noticed the rpath and the -L pointing to the conda environment as well as the linking. When investigating symbols I see the conda version of libstdc++.so did not have the symbols. Yeah...crazy.
 
-
-While conda version of libstdc++.so did not have the symbols. Yeah...crazy.
 ```
 nm -D -C -g --defined-only /home/jeremy/miniconda3/envs/polylidar/lib/libstdc++.so | grep "std::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >::basic_ostringstream()"
-``
+```
 
 No symbols. But here on the system path:
 
