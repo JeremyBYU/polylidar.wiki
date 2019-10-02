@@ -2,4 +2,4 @@ There seems to be a significant issue on my system with compiling Polylidar as a
 
 These issues go completely away when compiling with GCC5, GCC6, GCC8, GCC9, Clang6 on LinuxX86_64. Also on windows MSVC compiler has no issues.  This was a very annoying bug to diagnose but I have no idea how to fix it.  I really feel like this is some type of weird compiler or undefined behavior bug.
 
-This new branch (cpp) has a lot of improvement that allow use to use polylidar just as a regular c++ extension. I need to think it over whether I should make this the new master.
+This new branch (cpp) has a lot of improvement that allow use to use polylidar just as a regular c++ compiled program (no python). I need to think it over whether I should make this the new master.
