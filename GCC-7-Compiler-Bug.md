@@ -6,3 +6,6 @@ These issues go completely away when compiling with GCC5, GCC6, GCC8, GCC9, Clan
 
 This was "resolved" by ensuring that only O1 optimizations occur on the function createTriHashX. We use the GNU specific attribute: https://github.com/JeremyBYU/polylidarv2/blob/7e3a6a50906df90419df7fd33ccae78e8ec1f8f5/polylidar/polylidar.hpp#L56
 
+## Update
+
+This was further fixed by replacing the offending code with a different data structure (hash map to vector<bool>). It was an optimization that lead to a speedup as well.
